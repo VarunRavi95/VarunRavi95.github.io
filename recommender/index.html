@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run Varun Ravi’s 2024 real estate listing recommender locally with Flask, sentence embeddings, and FAISS.">
+  <title>Real Estate Listing Recommender · Varun Ravi</title>
+  <link rel="stylesheet" href="../portfolio.css">
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../">Varun Ravi</a>
+      <nav aria-label="Main navigation">
+        <a href="../#projects">Back to projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container demo" id="main">
+    <h1>Real estate listing recommender</h1>
+    <p class="intro">This 2024 project encodes your search query and uses FAISS to find similar property listings. The search form opens when you serve the page locally alongside the Flask API.</p>
+    <section class="search-demo" id="search-demo" aria-labelledby="search-title" hidden>
+      <h2 id="search-title">Find listings</h2>
+      <form id="listing-search">
+        <label for="query">Describe the property you’re looking for</label>
+        <div class="search-controls">
+          <input id="query" name="query" type="search" required>
+          <button class="button" type="submit">Search</button>
+        </div>
+      </form>
+      <p id="search-status" role="status"></p>
+      <ul class="listing-results" id="recommendations" role="list"></ul>
+    </section>
+
+    <section aria-labelledby="setup-title">
+      <h2 id="setup-title">Run locally</h2>
+      <ol>
+        <li>Clone the <a href="https://github.com/VarunRavi95/VarunRavi95.github.io">portfolio repository</a> and open a terminal in its root.</li>
+        <li>
+          Install the API dependencies in your Python environment and start Flask. The first run downloads the SentenceTransformer model.
+          <pre><code>python -m pip install flask flask-cors faiss-cpu numpy pandas sentence-transformers
+python app.py</code></pre>
+        </li>
+        <li>
+          In a second terminal in the repo root, serve the static files.
+          <pre><code>python -m http.server 3000 --bind localhost</code></pre>
+        </li>
+        <li>Open <code>http://localhost:3000/recommender/</code> and enter a property search.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

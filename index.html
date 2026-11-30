@@ -1,49 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real Estate Listing Recommender</title>
-    <link rel="stylesheet" href="style.css"> <!-- Link to your CSS file if needed -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Varun Ravi’s AI/ML portfolio, featuring AWS agent workflows, document intelligence, model serving, and applied ML research.">
+  <title>Varun Ravi · AI/ML Portfolio</title>
+  <link rel="stylesheet" href="./portfolio.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Real Estate Listing Recommender</h1>
-        <input type="text" id="query" placeholder="Enter your search query">
-        <button onclick="fetchRecommendations()">Search</button>
-        <div id="recommendations" class="recommendations-container"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="./">Varun Ravi</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/VarunRavi95">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
+  </header>
 
-    <script src="app.js"></script> <!-- Link to your JS file -->
-    <script>
-        async function fetchRecommendations() {
-            const query = document.getElementById('query').value;
-            try {
-                const response = await fetch('http://127.0.0.1:5000/recommend', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ query })
-                });
-                const recommendations = await response.json();
-                displayRecommendations(recommendations);
-            } catch (error) {
-                console.error('Error fetching recommendations:', error);
-            }
-        }
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <h1 id="intro-title">AI/ML engineering &amp; solution architecture</h1>
+        <p class="intro">I design AWS-first AI systems and build proofs of concept for document processing, tool-using agents, and model serving. I define what to measure before a prototype moves toward delivery.</p>
+        <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+      </div>
 
-        function displayRecommendations(recommendations) {
-            const container = document.getElementById('recommendations');
-            container.innerHTML = recommendations.map(item => `
-                <div class="recommendation-card">
-                    <a href="${item.listing_url}" target="_blank">
-                        <img src="${item.picture_url}" alt="Listing Image" class="card-img-top">
-                    </a>
-                    <p><strong>Description:</strong> ${item.description}</p>
-                    <p><strong>Neighborhood:</strong> ${item.neighbourhood}</p>
-                </div>
-            `).join('');
-        }
-    </script>
+      <figure class="pipeline">
+        <figcaption>Invoice extraction workflow</figcaption>
+        <ol class="pipeline-steps" role="list">
+          <li><strong>Invoice upload</strong><span>PDF or image</span></li>
+          <li><strong>Unlimited-OCR</strong><span>vLLM on GPU EC2</span></li>
+          <li><strong>Amazon Bedrock</strong><span>Translation and structured extraction</span></li>
+        </ol>
+        <p class="pipeline-output">Accounts-payable JSON + OCR evidence</p>
+      </figure>
+    </section>
+
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+
+      <article class="project-card featured-project">
+        <div class="project-copy">
+          <p class="project-type">Document intelligence · Proof of concept</p>
+          <h3>Multilingual invoice extraction</h3>
+          <p>Runs OCR on a GPU, translates the extracted text, and maps invoice fields into schema-constrained accounts-payable JSON.</p>
+          <div class="project-links">
+            <a href="https://github.com/VarunRavi95/Unlimited-OCR/blob/main/docs/POC_TECHNICAL_DOCUMENTATION.md">Architecture and evaluation <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/VarunRavi95/Unlimited-OCR">Invoice extraction source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <dl class="project-details">
+          <div>
+            <dt>Traceability</dt>
+            <dd>Stores OCR Markdown, extracted fields, and a field-level evidence assessment in private S3.</dd>
+          </div>
+          <div>
+            <dt>Evaluation</dt>
+            <dd>Includes a benchmark that scores exact field values against labeled invoices.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <p class="project-type">Agent orchestration · Proof of concept</p>
+          <h3>AgentCore travel planner</h3>
+          <p>A Strands agent plans itineraries in the background, queries OpenTripMap through MCP, and stores job status and itinerary results in DynamoDB.</p>
+          <p class="stack">Amazon Bedrock AgentCore · Strands Agents · DynamoDB</p>
+          <div class="project-links">
+            <a href="https://github.com/VarunRavi95/AgentCore-Travel-Planner-PoC">Travel planner source <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <p class="project-type">Model serving · Prototype</p>
+          <h3>Demand forecasting as an MCP tool</h3>
+          <p>Trains an XGBoost demand model on SageMaker and wraps its endpoint as an MCP tool so an agent can request a forecast.</p>
+          <p class="stack">Amazon SageMaker · XGBoost · MCP</p>
+          <div class="project-links">
+            <a href="https://github.com/VarunRavi95/ML-Model-as-a-Tool">Forecasting source <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <p class="project-type">Model training · Experiment</p>
+          <h3>Compact Transformer for Indic translation</h3>
+          <p>Implements an encoder–decoder Transformer from scratch for English-to-Hindi translation, with checkpointing, beam search, and CPU smoke runs to verify the training pipeline.</p>
+          <p class="stack">PyTorch · SentencePiece · Samanantar</p>
+          <div class="project-links">
+            <a href="https://github.com/VarunRavi95/Compact-Transformer---From-Scratch">Transformer source <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <p class="project-type">Model evaluation · Research project</p>
+          <h3>Explainable sentiment analysis</h3>
+          <p>Compares SVM, BERT, and RoBERTa using counterfactual reviews to test robustness and SHAP to examine which words drive sentiment predictions.</p>
+          <p class="stack">Counterfactual evaluation · SHAP</p>
+          <div class="project-links">
+            <a href="https://github.com/VarunRavi95/Explainable-Sentiment-Analysis-using-Automatically-Generated-Counterfactuals-and-Shapley-Values">Sentiment analysis source <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="archive" aria-labelledby="archive-title">
+      <div>
+        <h2 id="archive-title">Real estate listing recommender</h2>
+        <p>A 2024 project that matches natural-language queries to property listings using sentence embeddings and FAISS.</p>
+      </div>
+      <a href="./recommender/">Local demo and setup <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
 </body>
 </html>
